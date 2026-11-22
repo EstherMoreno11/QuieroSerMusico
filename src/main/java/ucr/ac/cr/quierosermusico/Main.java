@@ -8,7 +8,7 @@ package ucr.ac.cr.quierosermusico;
  *
  * @author Usuario
  */
-public class QuieroSerMusico {
+public class Main {
 
     public static void main(String[] args) {
         System.out.println("Hello World!");
