@@ -4,12 +4,16 @@
  */
 package ucr.ac.cr.quierosermusico.view;
 
+import ucr.ac.cr.quierosermusico.model.*;
+
 /**
  *
  * @author Usuario
  */
 public class VentanaResultados extends javax.swing.JFrame {
-    
+
+    private Runnable accionVolver = () -> dispose();
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaResultados.class.getName());
 
     /**
@@ -17,6 +21,44 @@ public class VentanaResultados extends javax.swing.JFrame {
      */
     public VentanaResultados() {
         initComponents();
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        jTextArea1.setEditable(false);
+        jTextArea1.setLineWrap(true);
+        jTextArea1.setWrapStyleWord(true);
+    }
+
+    public VentanaResultados(Evaluacion ev, Runnable volverMenu) {
+        this();
+        accionVolver = volverMenu == null ? () -> dispose() : volverMenu;
+        mostrarResultados(ev);
+    }
+
+    public void mostrarResultados(Evaluacion ev) {
+        if (ev == null) {
+            return;
+        }
+        int puntaje = ev.calcularPuntaje();
+        int total = ev.getTotalPreguntas();
+        int porcentaje = total == 0 ? 0 : (int) Math.round(puntaje * 100.0 / total);
+        jLabel1.setText("Resultados: " + porcentaje + "%");
+        StringBuilder texto = new StringBuilder("Puntaje: ").append(puntaje).append(" de ").append(total).append("\n\n");
+        texto.append(puntaje == total ? "¡Buen trabajo!\n" : "Repasa las preguntas incorrectas.\n");
+        texto.append("\nREPORTE DETALLADO\n");
+        for (int i = 0; i < total; i++) {
+            Pregunta p = ev.getPreguntas().get(i);
+            int respuesta = ev.getRespuesta(i);
+            texto.append("\n").append(i + 1).append(". ").append(p.getEnunciado()).append("\n");
+            if (respuesta >= 0 && p.esCorrecta(respuesta)) {
+                texto.append("✓ Correcta: ").append(p.getOpciones()[respuesta]).append("\n");
+            } else {
+                texto.append("✗ Tu respuesta: ").append(respuesta < 0 ? "Sin responder" : p.getOpciones()[respuesta]).append("\n");
+                texto.append("Respuesta correcta: ").append(p.getOpciones()[p.getIndiceCorrecto()]).append("\n");
+                texto.append("Repaso: ").append(p.getRetroalimentacion()).append("\n");
+            }
+        }
+        jTextArea1.setText(texto.toString());
+        jTextArea1.setCaretPosition(0);
     }
 
     /**
@@ -78,33 +120,11 @@ public class VentanaResultados extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        dispose();
         // TODO add your handling code here:
+        accionVolver.run();
     }//GEN-LAST:event_jButton1ActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaResultados().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

@@ -4,13 +4,16 @@
 
 package ucr.ac.cr.quierosermusico;
 
+import ucr.ac.cr.quierosermusico.controller.ControladorPrincipal;
+import javax.swing.SwingUtilities;
 /**
  *
  * @author Usuario
  */
-public class Main {
 
+
+public class Main {
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        SwingUtilities.invokeLater(() -> new ControladorPrincipal().mostrarInicio());
     }
 }

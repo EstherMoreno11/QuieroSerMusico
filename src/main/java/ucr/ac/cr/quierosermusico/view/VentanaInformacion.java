@@ -8,13 +8,27 @@ import ucr.ac.cr.quierosermusico.model.*;
 import javax.swing.*;
 import java.awt.*;
 import java.util.function.IntConsumer;
+
 /**
  *
  * @author Usuario
  */
 public class VentanaInformacion extends javax.swing.JFrame {
-    
-    
+
+    private Runnable accionVolver = () -> dispose();
+
+    public VentanaInformacion() {
+        initComponents();
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        jTextArea1.setEditable(false);
+        jTextArea1.setLineWrap(true);
+        jTextArea1.setWrapStyleWord(true);
+    }
+
+    public VentanaInformacion(Runnable volver) {
+        this();
+        accionVolver = volver == null ? () -> dispose() : volver;
     }
 
     /**
@@ -68,7 +82,9 @@ public class VentanaInformacion extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        dispose();
         // TODO add your handling code here:
+        accionVolver.run();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

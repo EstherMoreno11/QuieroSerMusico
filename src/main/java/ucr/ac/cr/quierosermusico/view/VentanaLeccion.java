@@ -4,12 +4,29 @@
  */
 package ucr.ac.cr.quierosermusico.view;
 
+import ucr.ac.cr.quierosermusico.model.*;
+import java.util.function.IntConsumer;
+
 /**
  *
  * @author Usuario
  */
 public class VentanaLeccion extends javax.swing.JFrame {
-    
+
+    private Runnable accionAnterior = () -> {
+    };
+    private Runnable accionSiguiente = () -> {
+    };
+    private Runnable accionVolverMenu = () -> dispose();
+    private Runnable accionMetrOn = () -> {
+    };
+    private Runnable accionMetrOff = () -> {
+    };
+    private IntConsumer accionNota = i -> {
+    };
+    private IntConsumer accionBpm = i -> {
+    };
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaLeccion.class.getName());
 
     /**
@@ -17,6 +34,55 @@ public class VentanaLeccion extends javax.swing.JFrame {
      */
     public VentanaLeccion() {
         initComponents();
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        jSpinner1.setModel(new javax.swing.SpinnerNumberModel(60, 30, 240, 1));
+        jSpinner1.addChangeListener(e -> accionBpm.accept(((Number) jSpinner1.getValue()).intValue()));
+        jButton4.addActionListener(e -> accionMetrOff.run());
+        jButton6.addActionListener(e -> accionNota.accept(0));
+        jButton7.addActionListener(e -> accionNota.accept(6));
+        jButton8.addActionListener(e -> accionNota.accept(5));
+        jButton9.addActionListener(e -> accionNota.accept(1));
+        jButton10.addActionListener(e -> accionNota.accept(2));
+        jButton11.addActionListener(e -> accionNota.accept(3));
+        jButton12.addActionListener(e -> accionNota.accept(4));
+    }
+
+    public VentanaLeccion(Libro libro, Runnable anterior, Runnable siguiente, Runnable volver,
+            Runnable metrOn, Runnable metrOff, IntConsumer nota, IntConsumer bpm, Runnable alternar) {
+        this();
+        accionAnterior = anterior == null ? () -> {
+        } : anterior;
+        accionSiguiente = siguiente == null ? () -> {
+        } : siguiente;
+        accionVolverMenu = volver == null ? () -> dispose() : volver;
+        accionMetrOn = metrOn == null ? () -> {
+        } : metrOn;
+        accionMetrOff = metrOff == null ? () -> {
+        } : metrOff;
+        accionNota = nota == null ? i -> {
+        } : nota;
+        accionBpm = bpm == null ? i -> {
+        } : bpm;
+        // El botón ON inicia el metrónomo y el botón OFF lo detiene.
+        mostrarPagina(libro);
+    }
+
+    public void mostrarPagina(Libro libro) {
+        if (libro == null || libro.paginaActual() == null) {
+            return;
+        }
+        Pagina paginaActual = libro.paginaActual();
+        jLabel1.setText(paginaActual.getTitulo());
+        jLabel2.setText("Página " + paginaActual.getNumero() + " de " + libro.getCantidadPaginas());
+        jTextArea1.setText(paginaActual.obtenerContenidoFormateado());
+        jTextArea1.setCaretPosition(0);
+        jButton2.setEnabled(libro.hayAnterior());
+        jButton3.setText(libro.haySiguiente() ? "Siguiente" : "Terminar");
+    }
+
+    public void actualizarBpm(int bpm) {
+        jSpinner1.setValue(Math.max(30, Math.min(240, bpm)));
     }
 
     /**
@@ -105,38 +171,39 @@ public class VentanaLeccion extends javax.swing.JFrame {
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                     .addGroup(layout.createSequentialGroup()
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                                .addComponent(jButton5)
-                                                .addGap(29, 29, 29)
-                                                .addComponent(jButton4))
-                                            .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
-                                                .addGap(44, 44, 44)
-                                                .addComponent(jButton6, javax.swing.GroupLayout.PREFERRED_SIZE, 47, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                                                .addComponent(jButton9, javax.swing.GroupLayout.PREFERRED_SIZE, 43, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 14, Short.MAX_VALUE))
-                                    .addGroup(layout.createSequentialGroup()
-                                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                                            .addComponent(jButton11, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                            .addGroup(layout.createSequentialGroup()
-                                                .addComponent(jLabel3)
-                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                                .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                        .addGap(0, 0, Short.MAX_VALUE))
+                                        .addComponent(jButton7)
+                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                        .addComponent(jButton10))
                                     .addGroup(layout.createSequentialGroup()
                                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                             .addGroup(layout.createSequentialGroup()
-                                                .addGap(12, 12, 12)
-                                                .addComponent(jButton7, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                            .addGroup(layout.createSequentialGroup()
-                                                .addGap(29, 29, 29)
-                                                .addComponent(jButton8, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                                        .addGap(60, 60, 60)
-                                        .addComponent(jButton10, javax.swing.GroupLayout.PREFERRED_SIZE, 1, Short.MAX_VALUE))))
+                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addGroup(layout.createSequentialGroup()
+                                                        .addGap(11, 11, 11)
+                                                        .addComponent(jButton8))
+                                                    .addGroup(layout.createSequentialGroup()
+                                                        .addGap(19, 19, 19)
+                                                        .addComponent(jButton6)))
+                                                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addGroup(layout.createSequentialGroup()
+                                                        .addGap(29, 29, 29)
+                                                        .addComponent(jButton11))
+                                                    .addGroup(layout.createSequentialGroup()
+                                                        .addGap(18, 18, 18)
+                                                        .addComponent(jButton9))))
+                                            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                .addGroup(layout.createSequentialGroup()
+                                                    .addComponent(jButton5)
+                                                    .addGap(27, 27, 27)
+                                                    .addComponent(jButton4))
+                                                .addGroup(layout.createSequentialGroup()
+                                                    .addComponent(jLabel3)
+                                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                                    .addComponent(jSpinner1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                        .addGap(0, 22, Short.MAX_VALUE))))
                             .addGroup(layout.createSequentialGroup()
-                                .addGap(79, 79, 79)
-                                .addComponent(jButton12, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(71, 71, 71)
+                                .addComponent(jButton12)
                                 .addGap(0, 0, Short.MAX_VALUE))))
                     .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                         .addComponent(jLabel1)
@@ -168,8 +235,8 @@ public class VentanaLeccion extends javax.swing.JFrame {
                             .addComponent(jButton10))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jButton8)
-                            .addComponent(jButton11))
+                            .addComponent(jButton11)
+                            .addComponent(jButton8))
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(jButton12)
                         .addGap(47, 47, 47)
@@ -197,44 +264,24 @@ public class VentanaLeccion extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+        accionVolverMenu.run();
     }//GEN-LAST:event_jButton1ActionPerformed
 
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
+        accionAnterior.run();
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed
         // TODO add your handling code here:
+        accionSiguiente.run();
     }//GEN-LAST:event_jButton3ActionPerformed
 
     private void jButton5ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton5ActionPerformed
         // TODO add your handling code here:
+        accionMetrOn.run();
     }//GEN-LAST:event_jButton5ActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaLeccion().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton jButton1;

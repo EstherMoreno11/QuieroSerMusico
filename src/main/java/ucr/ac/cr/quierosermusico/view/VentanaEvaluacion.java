@@ -4,12 +4,25 @@
  */
 package ucr.ac.cr.quierosermusico.view;
 
+import ucr.ac.cr.quierosermusico.model.*;
+import java.util.function.IntConsumer;
+
 /**
  *
  * @author Usuario
  */
 public class VentanaEvaluacion extends javax.swing.JFrame {
-    
+
+    private Evaluacion evaluacion;
+    private IntConsumer accionResponder = i -> {
+    };
+    private Runnable accionSiguiente = () -> {
+    };
+    private Runnable accionCancelar = () -> dispose();
+    private javax.swing.JPanel panelOpciones;
+    private javax.swing.ButtonGroup grupoOpciones = new javax.swing.ButtonGroup();
+    private int opcionSeleccionada = -1;
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(VentanaEvaluacion.class.getName());
 
     /**
@@ -17,6 +30,60 @@ public class VentanaEvaluacion extends javax.swing.JFrame {
      */
     public VentanaEvaluacion() {
         initComponents();
+        setLocationRelativeTo(null);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
+        // Reorganizamos los componentes existentes para mostrar las opciones dinámicas.
+        javax.swing.JPanel raiz = new javax.swing.JPanel(new java.awt.BorderLayout(12, 12));
+        raiz.setBorder(javax.swing.BorderFactory.createEmptyBorder(18, 22, 18, 22));
+        raiz.add(jLabel1, java.awt.BorderLayout.NORTH);
+        javax.swing.JPanel centro = new javax.swing.JPanel(new java.awt.BorderLayout(8, 12));
+        centro.add(jLabel2, java.awt.BorderLayout.NORTH);
+        panelOpciones = new javax.swing.JPanel();
+        panelOpciones.setLayout(new javax.swing.BoxLayout(panelOpciones, javax.swing.BoxLayout.Y_AXIS));
+        centro.add(panelOpciones, java.awt.BorderLayout.CENTER);
+        raiz.add(centro, java.awt.BorderLayout.CENTER);
+        javax.swing.JPanel botones = new javax.swing.JPanel();
+        botones.add(jButton2);
+        botones.add(jButton1);
+        raiz.add(botones, java.awt.BorderLayout.SOUTH);
+        setContentPane(raiz);
+        jButton2.addActionListener(e -> accionCancelar.run());
+    }
+
+    public VentanaEvaluacion(Evaluacion ev, IntConsumer responder, Runnable siguiente, Runnable cancelar) {
+        this();
+        evaluacion = ev;
+        accionResponder = responder == null ? i -> {
+        } : responder;
+        accionSiguiente = siguiente == null ? () -> {
+        } : siguiente;
+        accionCancelar = cancelar == null ? () -> dispose() : cancelar;
+        mostrarPregunta(ev);
+    }
+
+    public void mostrarPregunta(Evaluacion ev) {
+        evaluacion = ev;
+        Pregunta p = ev == null ? null : ev.preguntaActual();
+        if (p == null) {
+            return;
+        }
+        opcionSeleccionada = -1;
+        grupoOpciones.clearSelection();
+        panelOpciones.removeAll();
+        jLabel1.setText("Pregunta " + (ev.getIndiceActual() + 1) + " de " + ev.getTotalPreguntas());
+        jLabel2.setText(p.getEnunciado());
+        String[] opciones = p.getOpciones();
+        for (int i = 0; i < opciones.length; i++) {
+            final int indice = i;
+            javax.swing.JRadioButton radio = new javax.swing.JRadioButton(opciones[i]);
+            radio.setFont(new java.awt.Font("SansSerif", java.awt.Font.PLAIN, 16));
+            radio.addActionListener(e -> opcionSeleccionada = indice);
+            grupoOpciones.add(radio);
+            panelOpciones.add(radio);
+        }
+        jButton1.setText(ev.getIndiceActual() == ev.getTotalPreguntas() - 1 ? "Finalizar" : "Siguiente");
+        panelOpciones.revalidate();
+        panelOpciones.repaint();
     }
 
     /**
@@ -83,32 +150,17 @@ public class VentanaEvaluacion extends javax.swing.JFrame {
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
+        if (evaluacion != null) {
+            if (opcionSeleccionada < 0) {
+                javax.swing.JOptionPane.showMessageDialog(this, "Selecciona una respuesta.");
+                return;
+            }
+            accionResponder.accept(opcionSeleccionada);
+            // TODO add your handling code here:
+            accionSiguiente.run();
+        }
     }//GEN-LAST:event_jButton1ActionPerformed
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new VentanaEvaluacion().setVisible(true));
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.ButtonGroup buttonGroup1;
