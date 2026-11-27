@@ -7,7 +7,6 @@ package ucr.ac.cr.quierosermusico.controller;
 import ucr.ac.cr.quierosermusico.model.*;
 import ucr.ac.cr.quierosermusico.view.*;
 
-import javax.swing.*;
 
 /**
  *
@@ -15,8 +14,8 @@ import javax.swing.*;
  */
 public class ControladorEvaluacion {
 
-    private final Evaluacion evaluacion = Evaluacion.crearEvaluacionInicial();
-    private final Runnable volverMenu;
+    private Evaluacion evaluacion = Evaluacion.crearEvaluacionInicial();
+    private Runnable volverMenu;
     private VentanaEvaluacion ventana;
 
     public ControladorEvaluacion(Runnable volverMenu) {

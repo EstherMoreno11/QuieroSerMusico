@@ -22,6 +22,6 @@ public class PaginaPartitura extends Pagina {
     }
 
     public String obtenerContenidoFormateado() {
-        return getTexto() + (rutaImagen == null || rutaImagen.isBlank() ? "" : "\\n\\nRecurso visual: " + rutaImagen);
+        return getTexto() + (rutaImagen == null || rutaImagen.isBlank() ? "" : "\nRecurso visual: " + rutaImagen);
     }
 }

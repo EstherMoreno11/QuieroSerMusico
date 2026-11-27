@@ -14,9 +14,9 @@ import javax.swing.*;
  */
 public class ControladorLeccion {
 
-    private final Libro libro = Libro.crearLibroInicial();
-    private final Metronomo metronomo = new Metronomo(60);
-    private final Runnable volverMenu;
+    private Libro libro = Libro.crearLibroInicial();
+    private Metronomo metronomo = new Metronomo(60);
+    private Runnable volverMenu;
     private VentanaLeccion ventana;
 
     public ControladorLeccion(Runnable volverMenu) {

@@ -84,11 +84,11 @@ public class Evaluacion {
         List<Pregunta> p = new ArrayList<>();
         p.add(new Pregunta("¿Cuántas líneas tiene el pentagrama?",
                 new String[]{"4", "5", "6", "7"}, 1, "El pentagrama tiene cinco líneas y cuatro espacios."));
-        p.add(new Pregunta("¿Cuál es el orden correcto de las notas musicales?",
+        p.add(new Pregunta("¿Cuál es el orden correcto de las escala de do mayor?",
                 new String[]{"Do, Re, Mi, Fa, Sol, La, Si", "Do, Mi, Re, Sol, Fa, Si, La", "La, Si, Do, Re, Mi, Fa, Sol"}, 0,
                 "Las siete notas son Do, Re, Mi, Fa, Sol, La y Si."));
         p.add(new Pregunta("¿Qué unidad indica la velocidad del metrónomo?",
-                new String[]{"Voltios", "BPM", "Metros", "Decibelios"}, 1, "BPM significa pulsos por minuto."));
+                new String[]{"Voltios", "BPM", "Metros", "Decibelios"}, 1, "BPM significa pulsos por minuto (Beats Per Minute)."));
         p.add(new Pregunta("En un compás de 4/4, ¿cuántos pulsos hay por compás?",
                 new String[]{"2", "3", "4", "8"}, 2, "El numerador 4 indica cuatro pulsos por compás."));
         p.add(new Pregunta("¿Para qué sirve la clave al inicio del pentagrama?",

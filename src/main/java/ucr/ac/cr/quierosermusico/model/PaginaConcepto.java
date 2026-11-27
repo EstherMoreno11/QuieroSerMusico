@@ -23,6 +23,6 @@ public class PaginaConcepto extends Pagina {
 
     
     public String obtenerContenidoFormateado() {
-        return getTexto() + "\\n\\nEjemplo:\\n" + ejemplo;
+        return getTexto() + "\nEjemplo:\n" + ejemplo;
     }
 }

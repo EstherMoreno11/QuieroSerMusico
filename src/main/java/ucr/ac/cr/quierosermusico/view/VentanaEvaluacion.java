@@ -40,13 +40,20 @@ public class VentanaEvaluacion extends javax.swing.JFrame {
         centro.add(jLabel2, java.awt.BorderLayout.NORTH);
         panelOpciones = new javax.swing.JPanel();
         panelOpciones.setLayout(new javax.swing.BoxLayout(panelOpciones, javax.swing.BoxLayout.Y_AXIS));
-        centro.add(panelOpciones, java.awt.BorderLayout.CENTER);
+        javax.swing.JScrollPane scrollOpciones = new javax.swing.JScrollPane(panelOpciones);
+        scrollOpciones.setBorder(javax.swing.BorderFactory.createEmptyBorder());
+        centro.add(scrollOpciones, java.awt.BorderLayout.CENTER);
         raiz.add(centro, java.awt.BorderLayout.CENTER);
         javax.swing.JPanel botones = new javax.swing.JPanel();
         botones.add(jButton2);
         botones.add(jButton1);
         raiz.add(botones, java.awt.BorderLayout.SOUTH);
         setContentPane(raiz);
+        setMinimumSize(new java.awt.Dimension(700, 430));
+        setSize(820, 520);
+        setLocationRelativeTo(null);
+        jLabel2.setFont(new java.awt.Font("SansSerif", java.awt.Font.BOLD, 22));
+        jLabel2.setVerticalAlignment(javax.swing.SwingConstants.TOP);
         jButton2.addActionListener(e -> accionCancelar.run());
     }
 
@@ -71,17 +78,23 @@ public class VentanaEvaluacion extends javax.swing.JFrame {
         grupoOpciones.clearSelection();
         panelOpciones.removeAll();
         jLabel1.setText("Pregunta " + (ev.getIndiceActual() + 1) + " de " + ev.getTotalPreguntas());
-        jLabel2.setText(p.getEnunciado());
+        String enunciado = p.getEnunciado();
+        String seguro = enunciado.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+        jLabel2.setText("<html><div style='width:650px;'>" + seguro + "</div></html>");
         String[] opciones = p.getOpciones();
         for (int i = 0; i < opciones.length; i++) {
             final int indice = i;
-            javax.swing.JRadioButton radio = new javax.swing.JRadioButton(opciones[i]);
+            String textoOpcion = opciones[i].replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;");
+            javax.swing.JRadioButton radio = new javax.swing.JRadioButton("<html><div style='width:620px;'>" + textoOpcion + "</div></html>");
+            radio.setAlignmentX(java.awt.Component.LEFT_ALIGNMENT);
+            radio.setMaximumSize(new java.awt.Dimension(Integer.MAX_VALUE, 44));
             radio.setFont(new java.awt.Font("SansSerif", java.awt.Font.PLAIN, 16));
             radio.addActionListener(e -> opcionSeleccionada = indice);
             grupoOpciones.add(radio);
             panelOpciones.add(radio);
         }
         jButton1.setText(ev.getIndiceActual() == ev.getTotalPreguntas() - 1 ? "Finalizar" : "Siguiente");
+        panelOpciones.setBorder(javax.swing.BorderFactory.createEmptyBorder(4, 0, 4, 0));
         panelOpciones.revalidate();
         panelOpciones.repaint();
     }
@@ -102,6 +115,7 @@ public class VentanaEvaluacion extends javax.swing.JFrame {
         jButton2 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setAutoRequestFocus(false);
 
         jLabel1.setText("Pregunta 1 de 6");
 
@@ -125,7 +139,7 @@ public class VentanaEvaluacion extends javax.swing.JFrame {
                         .addGap(18, 18, 18)
                         .addComponent(jButton1))
                     .addGroup(layout.createSequentialGroup()
-                        .addGap(159, 159, 159)
+                        .addGap(31, 31, 31)
                         .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                             .addComponent(jLabel2)
                             .addComponent(jLabel1))))
@@ -134,11 +148,11 @@ public class VentanaEvaluacion extends javax.swing.JFrame {
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(36, 36, 36)
+                .addGap(29, 29, 29)
                 .addComponent(jLabel1)
-                .addGap(46, 46, 46)
+                .addGap(27, 27, 27)
                 .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 121, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 147, Short.MAX_VALUE)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jButton2)
                     .addComponent(jButton1))
