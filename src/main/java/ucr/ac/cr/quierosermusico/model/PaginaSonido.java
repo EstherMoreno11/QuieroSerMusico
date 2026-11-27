@@ -22,6 +22,6 @@ public class PaginaSonido extends Pagina {
     }
 
     public String obtenerContenidoFormateado() {
-        return getTexto() + "\\n\\nPuedes escuchar las notas musicales desde los botones de esta página.";
+        return getTexto() + "\nPuedes escuchar las notas musicales desde los botones de esta página.";
     }
 }

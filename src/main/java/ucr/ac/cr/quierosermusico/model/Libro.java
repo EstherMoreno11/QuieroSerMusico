@@ -72,13 +72,13 @@ public class Libro {
     public static Libro crearLibroInicial() {
         Libro libro = new Libro("Quiero ser músico");
         libro.agregarPagina(new PaginaConcepto(1, "¿Qué es la música?",
-                "La música es un arte que organiza sonidos y silencios a través del tiempo. \n Sus elementos principales incluyen ritmo, melodía y armonía.",
-                "\nUna canción combina una melodía que podemos tararear con un ritmo que marca su movimiento."));
+                "La música es un arte que organiza sonidos y silencios\na través del tiempo. \n Sus elementos principales incluyen ritmo,\nmelodía y armonía.",
+                "\nUna canción combina una melodía que\npodemos tararear con un ritmo que marca\nsu movimiento."));
         libro.agregarPagina(new PaginaConcepto(2, "El pentagrama",
-                "El pentagrama está formado por cinco líneas y cuatro espacios. \n Las notas se escriben sobre las líneas o dentro de los espacios. \nSe cuentan de abajo hacia arriba.",
-                "En clave de sol, las líneas corresponden a Mi, Sol, Si, Re y Fa."));
+                "El pentagrama está formado por cinco \nlíneas y cuatro espacios. \n Las notas se escriben sobre las líneas \no dentro de los espacios. \nSe cuentan de abajo hacia arriba.",
+                "En clave de sol, las líneas corresponden\na Mi, Sol, Si, Re y Fa."));
         libro.agregarPagina(new PaginaConcepto(3, "Las siete notas",
-                "Los nombres de las notas musicales son: \nDo, Re, Mi, Fa, Sol, La y Si. \nDespués de Si, la secuencia vuelve a Do en una octava más aguda.",
+                "Los nombres de las notas musicales son: \nDo, Re, Mi, Fa, Sol, La y Si. \nDespués de Si, la secuencia vuelve a\nDo en una octava más aguda.",
                 "Do – Re – Mi – Fa – Sol – La – Si – Do."));
         libro.agregarPagina(new PaginaSonido(4, "Escucha las notas",
                 "Cada nota tiene una altura o frecuencia determinada. \nEscucharlas ayuda a reconocer sus diferencias. \nPulsa los botones para escuchar cada uno.",
@@ -89,13 +89,13 @@ public class Libro {
                     new NotaMusical("Si", 493.88, 71)
                 }));
         libro.agregarPagina(new PaginaPartitura(5, "Ritmo y figuras musicales",
-                "Las figuras musicales indican la duración de los sonidos. \nComo referencia básica, una redonda suele durar cuatro pulsos, una blanca dos,\nuna negra uno y una corchea medio pulso, en un compás de 4/4.",
+                "Las figuras musicales indican la duración \nde los sonidos. \nComo referencia básica, una redonda \nsuele durar cuatro pulsos, una blanca \ndos, una negra uno y una corchea \nmedio pulso, en un compás de 4/4.",
                 ""));
         libro.agregarPagina(new PaginaConcepto(6, "El compás y el metrónomo",
-                "El compás organiza los pulsos en grupos regulares. \nLa indicación 4/4 señala cuatro pulsos por compás. \nEl metrónomo produce pulsos constantes y su velocidad se mide en BPM (pulsos por minuto).",
-                "A 60 BPM se escucha un pulso por segundo. \nPrueba el metrónomo y cambia su velocidad."));
+                "El compás organiza los pulsos en grupos regulares. \nLa indicación 4/4 señala cuatro pulsos por compás. \nEl metrónomo produce pulsos constantes y \nsu velocidad se mide en BPM (pulsos por minuto).",
+                "\nA 60 BPM se escucha un pulso por segundo. \nPrueba el metrónomo y cambia su velocidad."));
         libro.agregarPagina(new PaginaConcepto(7, "Las claves y las escalas",
-                "La clave se coloca al inicio del pentagrama y ayuda a \nidentificar la altura de las notas. \nLa clave de sol se usa comúnmente para registros agudos. \nUna escala es una sucesión ordenada de notas.",
+                "La clave se coloca al inicio del pentagrama\ny ayuda a identificar la altura de las notas. \nLa clave de sol se usa comúnmente para registros agudos. \nUna escala es una sucesión ordenada de notas.",
                 "\nLa escala de Do mayor usa las notas Do, Re, Mi, Fa, Sol, La y Si."));
         return libro;
     }

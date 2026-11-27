@@ -45,6 +45,7 @@ public class VentanaInformacion extends javax.swing.JFrame {
         jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setAutoRequestFocus(false);
 
         jTextArea1.setColumns(20);
         jTextArea1.setRows(5);
